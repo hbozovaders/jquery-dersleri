@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>06 - Mini Proje: Görev Listesi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">jQuery Dersleri</a>
+    <nav class="nav-links">
+      <a href="index.html">Ana Menü</a>
+      <a href="01_js_vs_jquery.html">01</a>
+      <a href="02_seciciler_icerik_css.html">02</a>
+      <a href="03_olaylar.html">03</a>
+      <a href="04_efektler.html">04</a>
+      <a href="05_dom_ve_siniflar.html">05</a>
+      <a class="active" href="06_mini_proje_todo.html">Mini Proje</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="page-header">
+      <span class="badge purple">Mini Proje</span>
+      <h1>Görev Listesi</h1>
+      <p class="subtitle">
+        Bugün öğrendiğimiz <code>val()</code>, <code>append()</code>, <code>toggleClass()</code>,
+        <code>fadeOut()</code>, <code>remove()</code> ve olay delegasyonunu tek projede birleştirelim!
+      </p>
+    </section>
+
+    <div class="card">
+      <div class="btn-group" style="align-items: center; margin-top: 0;">
+        <input type="text" id="gorevInput" placeholder="Yeni görev yazıp Enter'a bas veya Ekle'ye tıkla...">
+        <button id="ekleBtn" class="btn-green">Görev Ekle</button>
+        <button id="tamamlananlariSilBtn" class="btn-outline">Tamamlananları Temizle</button>
+      </div>
+
+      <p id="gorevOzeti" class="muted" style="margin: 14px 0 8px;"></p>
+
+      <ul id="gorevListesi" class="ornek-liste">
+        <li>
+          <span class="gorev-metin">jQuery CDN bağlantısını öğren</span>
+          <button class="sil-btn" type="button">Sil</button>
+        </li>
+        <li>
+          <span class="gorev-metin">slideToggle() ile efekt dene</span>
+          <button class="sil-btn" type="button">Sil</button>
+        </li>
+      </ul>
+
+      <p id="bosMesaj" class="note" style="display: none;">
+        Harika! Listede hiç görev kalmadı. Yukarıdan yeni bir görev ekleyebilirsin.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Neden <code>$("#gorevListesi").on("click", ".sil-btn", ...)</code> Yazdık?</h3>
+      <p style="margin-bottom: 0;">
+        Sayfa açıldıktan sonra <strong>yeni eklenen</strong> <code>&lt;li&gt;</code> elemanlarının içindeki "Sil" butonları
+        başta sayfada yoktu. Bu yüzden olayı doğrudan <code>.sil-btn</code>'e değil, hep orada olan üst listeye
+        (<code>#gorevListesi</code>) bağlarız. Buna <strong>Olay Devri</strong> denir.
+      </p>
+    </div>
+
+    <div class="lesson-footer">
+      <a href="05_dom_ve_siniflar.html">← Önceki: 05 DOM ve Sınıflar</a>
+      <a href="ogrenci_uygulamalari/gorevler.html">Sonraki: Öğrenci Görevleri →</a>
+    </div>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>
+    $(function () {
+      // Kalan / toplam görev sayısını güncelleyen fonksiyon
+      function ozetiGuncelle() {
+        var toplam = $("#gorevListesi li").length;
+        var tamamlanan = $("#gorevListesi li.tamamlandi").length;
+        var kalan = toplam - tamamlanan;
+
+        $("#gorevOzeti").text(
+          "Toplam: " + toplam + " | Kalan: " + kalan + " | Tamamlanan: " + tamamlanan
+        );
+
+        if (toplam === 0) {
+          $("#bosMesaj").slideDown(200);
+        } else {
+          $("#bosMesaj").slideUp(200);
+        }
+      }
+
+      // Yeni görev ekleyen fonksiyon
+      function gorevEkle() {
+        var metin = $("#gorevInput").val().trim();
+        if (metin === "") {
+          $("#gorevInput").focus();
+          return;
+        }
+
+        var yeniLi = $("<li>")
+          .append($("<span class='gorev-metin'>").text(metin))
+          .append(" ")
+          .append($("<button class='sil-btn' type='button'>").text("Sil"))
+          .hide();
+
+        $("#gorevListesi").append(yeniLi);
+        yeniLi.fadeIn(250);
+
+        $("#gorevInput").val("").focus();
+        ozetiGuncelle();
+      }
+
+      // Butonla ekleme
+      $("#ekleBtn").on("click", gorevEkle);
+
+      // Enter tuşu ile ekleme
+      $("#gorevInput").on("keyup", function (e) {
+        if (e.key === "Enter") {
+          gorevEkle();
+        }
+      });
+
+      // Görev metnine tıklayınca tamamlandı olarak işaretle (Olay Devri!)
+      $("#gorevListesi").on("click", ".gorev-metin", function () {
+        $(this).closest("li").toggleClass("tamamlandi");
+        ozetiGuncelle();
+      });
+
+      // Sil butonuna tıklayınca efektli sil (Olay Devri!)
+      $("#gorevListesi").on("click", ".sil-btn", function () {
+        $(this).closest("li").fadeOut(200, function () {
+          $(this).remove();
+          ozetiGuncelle();
+        });
+      });
+
+      // Tamamlanan tüm görevleri temizle
+      $("#tamamlananlariSilBtn").on("click", function () {
+        $("#gorevListesi li.tamamlandi").fadeOut(200, function () {
+          $(this).remove();
+          ozetiGuncelle();
+        });
+      });
+
+      // Sayfa ilk açıldığında özeti hesapla
+      ozetiGuncelle();
+    });
+  </script>
+</body>
+</html>
