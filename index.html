@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>jQuery İlk Ders — Ana Menü</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">jQuery Dersleri • Web Uygulama Geliştirme</a>
+    <nav class="nav-links">
+      <a class="active" href="index.html">Ana Menü</a>
+      <a href="01_js_vs_jquery.html">01</a>
+      <a href="02_seciciler_icerik_css.html">02</a>
+      <a href="03_olaylar.html">03</a>
+      <a href="04_efektler.html">04</a>
+      <a href="05_dom_ve_siniflar.html">05</a>
+      <a href="06_mini_proje_todo.html">Mini Proje</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="page-header">
+      <span class="badge">1. Ders • Başlangıç</span>
+      <h1>jQuery'ye Giriş — Uygulama Seti</h1>
+      <p class="subtitle">
+        <em>"Az yaz, çok iş yap."</em> — Saf JavaScript'ten jQuery'ye adım adım geçiş.
+      </p>
+    </section>
+
+    <div class="card">
+      <h3>Ders Öncesi Hatırlatma</h3>
+      <p>
+        Tüm örnekler <strong>jQuery 3.7.1 CDN</strong> bağlantısı kullanır
+        (<code>https://code.jquery.com/jquery-3.7.1.min.js</code>).
+        Her dosyanın kaynak koduna (<strong>Sağ Tık → Sayfa Kaynağını Görüntüle</strong> veya editörde) bakarak
+        açıklamalı satırları tahtada inceleyebilirsiniz.
+      </p>
+      <p class="muted" style="margin-bottom: 0;">
+        Öğretmen ders akışı ve dakika planı için klasördeki <code>DERS_PLANI.md</code> dosyasına göz atabilirsiniz.
+      </p>
+    </div>
+
+    <div class="grid-3">
+      <a class="menu-card" href="01_js_vs_jquery.html">
+        <span class="step-no">DERS 01</span>
+        <h3>Saf JS ve jQuery</h3>
+        <p>Arka plan rengi değiştirme örneğinin jQuery'ye çevrilmesi ve temel söz dizimi.</p>
+      </a>
+
+      <a class="menu-card" href="02_seciciler_icerik_css.html">
+        <span class="step-no">DERS 02</span>
+        <h3>Seçiciler, İçerik ve CSS</h3>
+        <p><code>#id</code>, <code>.class</code>, etiket seçicileri; <code>text()</code>, <code>html()</code>, <code>css()</code>, <code>val()</code>.</p>
+      </a>
+
+      <a class="menu-card" href="03_olaylar.html">
+        <span class="step-no">DERS 03</span>
+        <h3>Olaylar (Events)</h3>
+        <p><code>click</code>, <code>dblclick</code>, <code>mouseenter</code>, <code>mouseleave</code>, <code>keyup</code>, <code>change</code>.</p>
+      </a>
+
+      <a class="menu-card" href="04_efektler.html">
+        <span class="step-no">DERS 04</span>
+        <h3>Efektler ve slideToggle</h3>
+        <p>Uzun <code>if/else</code> yerine tek satır <code>slideToggle()</code>; <code>hide/show</code>, <code>fade</code>, <code>slide</code>.</p>
+      </a>
+
+      <a class="menu-card" href="05_dom_ve_siniflar.html">
+        <span class="step-no">DERS 05</span>
+        <h3>DOM ve Sınıf Yönetimi</h3>
+        <p><code>toggleClass</code> (Gece Modu), <code>append</code>, <code>remove</code> ve <code>attr</code> (Şifre Göster/Gizle).</p>
+      </a>
+
+      <a class="menu-card" href="06_mini_proje_todo.html">
+        <span class="step-no">MİNİ PROJE</span>
+        <h3>Görev Listesi</h3>
+        <p>İlk derste öğrenilen her şeyi birleştiren çalışan mini uygulama.</p>
+      </a>
+    </div>
+
+    <div class="grid-2" style="margin-top: 20px;">
+      <a class="menu-card" href="ogrenci_uygulamalari/gorevler.html" style="border-left: 4px solid #d97706;">
+        <span class="step-no" style="color: #d97706;">ÖĞRENCİ ÇALIŞMASI</span>
+        <h3>Uygulama Görevleri (4 Görev)</h3>
+        <p>Kolaydan zora 4 sınıf içi etkinlik görevi ve kod ipuçları (çözümler gizli).</p>
+      </a>
+
+      <a class="menu-card" href="ogrenci_uygulamalari/cozumler.html" style="border-left: 4px solid #16a34a;">
+        <span class="step-no" style="color: #16a34a;">ÖĞRETMEN ANAHTARI</span>
+        <h3>Görevlerin Çözümleri</h3>
+        <p>4 öğrenci görevinin çalışan jQuery çözümleri ve açıklama notları.</p>
+      </a>
+    </div>
+  </main>
+</body>
+</html>
