@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>04 - Efektler ve slideToggle</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">jQuery Dersleri</a>
+    <nav class="nav-links">
+      <a href="index.html">Ana Menü</a>
+      <a href="01_js_vs_jquery.html">01</a>
+      <a href="02_seciciler_icerik_css.html">02</a>
+      <a href="03_olaylar.html">03</a>
+      <a class="active" href="04_efektler.html">04</a>
+      <a href="05_dom_ve_siniflar.html">05</a>
+      <a href="06_mini_proje_todo.html">Mini Proje</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="page-header">
+      <span class="badge">Ders 04</span>
+      <h1>Efektler ve <code>slideToggle()</code></h1>
+      <p class="subtitle">
+        Önceki <code>jquery1.html</code> örneğindeki <code>isVisible</code> + <code>if/else</code> yapısını tek satıra indirelim!
+      </p>
+    </section>
+
+    <div class="card">
+      <h2>Uzun Yol ve Tek Satır Sürprizi</h2>
+      <div class="grid-2">
+        <div>
+          <p class="muted"><strong>Önceki (<code>jquery1.html</code>):</strong></p>
+          <pre><code>var isVisible = true;
+$("#toggleBtn").on("click", function () {
+  if (isVisible) {
+    $("#mesaj").slideUp();
+  } else {
+    $("#mesaj").slideDown();
+  }
+  isVisible = !isVisible;
+});</code></pre>
+        </div>
+        <div>
+          <p class="muted"><strong>jQuery Kısayolu (Tek Satır!):</strong></p>
+          <pre><code>$("#toggleBtn").on("click", function () {
+  $("#mesaj").slideToggle(400);
+});</code></pre>
+          <div class="note" style="margin-top: 12px;">
+            Parantez içine milisaniye (<code>400</code>, <code>1000</code>) veya <code>"fast"</code> / <code>"slow"</code> yazarak hızı ayarlayabiliriz.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Canlı Efekt Laboratuvarı</h2>
+      <label for="hizSecim" class="muted"><strong>Animasyon Hızı:</strong></label>
+      <select id="hizSecim" style="max-width: 220px; margin-left: 8px;">
+        <option value="200">Hızlı (200 ms)</option>
+        <option value="500" selected>Normal (500 ms)</option>
+        <option value="1200">Yavaş (1200 ms)</option>
+      </select>
+
+      <div class="grid-3" style="margin-top: 18px;">
+        <div>
+          <h3>1) Gizle / Göster / Aç-Kapat</h3>
+          <div class="btn-group">
+            <button id="btnHide" class="btn-red">hide()</button>
+            <button id="btnShow" class="btn-green">show()</button>
+            <button id="btnToggle">toggle()</button>
+          </div>
+          <div id="kutu1" class="renk-kutu">Kutu 1 (Gizle/Göster)</div>
+        </div>
+
+        <div>
+          <h3>2) Solma Efektleri</h3>
+          <div class="btn-group">
+            <button id="btnFadeOut" class="btn-red">fadeOut()</button>
+            <button id="btnFadeIn" class="btn-green">fadeIn()</button>
+            <button id="btnFadeToggle" class="btn-purple">fadeToggle()</button>
+          </div>
+          <div id="kutu2" class="renk-kutu" style="background: #7c3aed;">Kutu 2 (Solma)</div>
+        </div>
+
+        <div>
+          <h3>3) Perde Efektleri</h3>
+          <div class="btn-group">
+            <button id="btnSlideUp" class="btn-red">slideUp()</button>
+            <button id="btnSlideDown" class="btn-green">slideDown()</button>
+            <button id="btnSlideToggle" class="btn-warning">slideToggle()</button>
+          </div>
+          <div id="kutu3" class="renk-kutu" style="background: #d97706;">Kutu 3 (Perde)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Sık Kullanılan Gerçek Hayat Örneği: SSS (Akordeon)</h2>
+      <p class="muted">Başlığa tıklayarak cevabı açıp kapatabilirsin.</p>
+      <div style="border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-top: 10px;">
+        <button class="sss-baslik" style="width: 100%; text-align: left; border-radius: 0;">
+          jQuery nedir?
+        </button>
+        <div class="sss-cevap" style="padding: 14px 16px; display: none; background: var(--surface-alt);">
+          jQuery, JavaScript kodlarını daha kısa ve kolay yazmamızı sağlayan bir kütüphanedir.
+        </div>
+      </div>
+      <div style="border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-top: 10px;">
+        <button class="sss-baslik" style="width: 100%; text-align: left; border-radius: 0;">
+          <code>$(this).next()</code> ne işe yarar?
+        </button>
+        <div class="sss-cevap" style="padding: 14px 16px; display: none; background: var(--surface-alt);">
+          Tıklanan elemanın hemen altındaki (kardeş) elemanı seçmemizi sağlar. Böylece tek kodla tüm sorular çalışır!
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson-footer">
+      <a href="03_olaylar.html">← Önceki: 03 Olaylar</a>
+      <a href="05_dom_ve_siniflar.html">Sonraki: 05 DOM ve Sınıflar →</a>
+    </div>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>
+    $(function () {
+      // Seçili süreyi sayıya çevirerek döndüren yardımcı fonksiyon
+      function sure() {
+        return Number($("#hizSecim").val());
+      }
+
+      // 1) hide / show / toggle
+      $("#btnHide").on("click", function () { $("#kutu1").hide(sure()); });
+      $("#btnShow").on("click", function () { $("#kutu1").show(sure()); });
+      $("#btnToggle").on("click", function () { $("#kutu1").toggle(sure()); });
+
+      // 2) fadeOut / fadeIn / fadeToggle
+      $("#btnFadeOut").on("click", function () { $("#kutu2").fadeOut(sure()); });
+      $("#btnFadeIn").on("click", function () { $("#kutu2").fadeIn(sure()); });
+      $("#btnFadeToggle").on("click", function () { $("#kutu2").fadeToggle(sure()); });
+
+      // 3) slideUp / slideDown / slideToggle
+      $("#btnSlideUp").on("click", function () { $("#kutu3").slideUp(sure()); });
+      $("#btnSlideDown").on("click", function () { $("#kutu3").slideDown(sure()); });
+      $("#btnSlideToggle").on("click", function () { $("#kutu3").slideToggle(sure()); });
+
+      // Akordeon SSS: Tıklanan başlığın hemen altındaki cevabı aç/kapat
+      $(".sss-baslik").on("click", function () {
+        $(this).next(".sss-cevap").slideToggle(300);
+      });
+    });
+  </script>
+</body>
+</html>
