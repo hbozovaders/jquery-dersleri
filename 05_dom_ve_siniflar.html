@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>05 - DOM ve Sınıf Yönetimi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">jQuery Dersleri</a>
+    <nav class="nav-links">
+      <a href="index.html">Ana Menü</a>
+      <a href="01_js_vs_jquery.html">01</a>
+      <a href="02_seciciler_icerik_css.html">02</a>
+      <a href="03_olaylar.html">03</a>
+      <a href="04_efektler.html">04</a>
+      <a class="active" href="05_dom_ve_siniflar.html">05</a>
+      <a href="06_mini_proje_todo.html">Mini Proje</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="page-header">
+      <span class="badge">Ders 05</span>
+      <h1>DOM Ekleme/Silme, Sınıflar ve <code>attr()</code></h1>
+      <p class="subtitle">
+        Sayfaya yeni eleman ekleme, CSS sınıfı değiştirme (Gece Modu) ve özellik güncelleme (Şifre Göster/Gizle).
+      </p>
+    </section>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>1) <code>toggleClass()</code> — Gece / Gündüz Modu</h3>
+        <p class="muted"><code>body</code> etiketine <code>.karanlik-mod</code> sınıfını ekleyip çıkararak tüm sitenin teması değişir.</p>
+        <div class="btn-group">
+          <button id="temaBtn" class="btn-black">Gece Modunu Aç</button>
+        </div>
+        <pre><code>$("body").toggleClass("karanlik-mod");</code></pre>
+      </div>
+
+      <div class="card">
+        <h3>2) <code>attr()</code> — Şifre Göster / Gizle</h3>
+        <p class="muted">Input'un <code>type</code> özelliğini <code>password</code> ↔ <code>text</code> yapar.</p>
+        <div class="btn-group" style="align-items: center;">
+          <input type="password" id="sifreInput" value="Bilisim2026" style="max-width: 240px;">
+          <button id="sifreToggleBtn" class="btn-purple">Göster</button>
+        </div>
+        <pre><code>$("#sifreInput").attr("type", "text");</code></pre>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3) <code>append()</code>, <code>prepend()</code> ve <code>remove()</code></h2>
+      <p class="muted">
+        <code>append()</code> listenin <strong>sonuna</strong>, <code>prepend()</code> listenin <strong>başına</strong> yeni eleman ekler.
+      </p>
+      <div class="btn-group" style="align-items: center;">
+        <input type="text" id="urunInput" placeholder="Örn: Klavye, Mouse, Monitör...">
+        <button id="sonaEkle" class="btn-green">Sona Ekle (append)</button>
+        <button id="basaEkle" class="btn-blue">Başa Ekle (prepend)</button>
+        <button id="sonuSil" class="btn-red">Sonuncuyu Sil (remove)</button>
+      </div>
+      <ul id="malzemeListesi" class="ornek-liste">
+        <li><span class="gorev-metin">Bilgisayar</span></li>
+        <li><span class="gorev-metin">Projeksiyon</span></li>
+      </ul>
+    </div>
+
+    <div class="lesson-footer">
+      <a href="04_efektler.html">← Önceki: 04 Efektler</a>
+      <a href="06_mini_proje_todo.html">Sonraki: Mini Proje (Görev Listesi) →</a>
+    </div>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>
+    $(function () {
+      // 1) toggleClass ile Gece / Gündüz Modu
+      $("#temaBtn").on("click", function () {
+        $("body").toggleClass("karanlik-mod");
+        var karanlikMi = $("body").hasClass("karanlik-mod");
+        $(this).text(karanlikMi ? "Gündüz Modunu Aç" : "Gece Modunu Aç");
+      });
+
+      // 2) attr() ile Şifre Göster / Gizle
+      $("#sifreToggleBtn").on("click", function () {
+        var mevcutTip = $("#sifreInput").attr("type");
+        if (mevcutTip === "password") {
+          $("#sifreInput").attr("type", "text");
+          $(this).text("Gizle");
+        } else {
+          $("#sifreInput").attr("type", "password");
+          $(this).text("Göster");
+        }
+      });
+
+      // 3) append() / prepend() / remove()
+      $("#sonaEkle").on("click", function () {
+        var metin = $("#urunInput").val().trim();
+        if (metin === "") return;
+        $("<li><span class='gorev-metin'></span></li>")
+          .find(".gorev-metin").text(metin).end()
+          .appendTo("#malzemeListesi");
+        $("#urunInput").val("").focus();
+      });
+
+      $("#basaEkle").on("click", function () {
+        var metin = $("#urunInput").val().trim();
+        if (metin === "") return;
+        $("<li><span class='gorev-metin'></span></li>")
+          .find(".gorev-metin").text(metin).end()
+          .prependTo("#malzemeListesi");
+        $("#urunInput").val("").focus();
+      });
+
+      $("#sonuSil").on("click", function () {
+        $("#malzemeListesi li:last").remove();
+      });
+    });
+  </script>
+</body>
+</html>
