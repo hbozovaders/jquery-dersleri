@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Öğrenci Uygulama Görevleri</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">jQuery Dersleri</a>
+    <nav class="nav-links">
+      <a href="../index.html">Ana Menü</a>
+      <a class="active" href="gorevler.html">Öğrenci Görevleri</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="page-header">
+      <span class="badge warning">Öğrenci Çalışma Sayfası</span>
+      <h1>jQuery İlk Ders — 4 Uygulama Görevi</h1>
+      <p class="subtitle">
+        Bu dosyadaki <code>&lt;script&gt;</code> alanını doldurarak aşağıdaki 4 görevi tamamlayın.
+        Her görevi tamamladıkça tarayıcıyı yenileyip (<code>F5</code>) test edin!
+      </p>
+    </section>
+
+    <!-- GÖREV 1 -->
+    <div class="card">
+      <span class="badge success">Görev 1 • Kolay</span>
+      <h2>Yazı Boyutu ve Renk Değiştir</h2>
+      <p>
+        <strong>"Büyüt ve Kırmızı Yap"</strong> butonuna tıklanınca aşağıdaki başlık <code>36px</code> ve kırmızı olsun.
+        <strong>"Sıfırla"</strong> butonuna tıklanınca eski hâline dönsün.
+      </p>
+      <div class="demo-box">
+        <p id="g1Baslik" style="margin: 0; font-size: 20px;">Bilişim Teknolojileri — Web Uygulama</p>
+      </div>
+      <div class="btn-group">
+        <button id="g1Buyut">Büyüt ve Kırmızı Yap</button>
+        <button id="g1Sifirla" class="btn-outline">Sıfırla</button>
+      </div>
+      <p class="muted" style="margin-top: 10px;">
+        <strong>İpucu:</strong> <code>$("#g1Baslik").css({ fontSize: "36px", color: "red" })</code> ve <code>.removeAttr("style")</code>
+      </p>
+    </div>
+
+    <!-- GÖREV 2 -->
+    <div class="card">
+      <span class="badge warning">Görev 2 • Orta</span>
+      <h2>Efektli Duyuru Kutusu</h2>
+      <p>
+        Üç butonu kullanarak aşağıdaki duyuru kutusuna sırasıyla <code>fadeOut</code>, <code>fadeIn</code>
+        ve <code>slideToggle</code> efektlerini (<code>500</code> ms sürede) uygulayın.
+      </p>
+      <div id="g2Kutu" class="renk-kutu">Yarın quiz yok, bol bol jQuery pratik yapıyoruz!</div>
+      <div class="btn-group">
+        <button id="g2Sol" class="btn-red">Soluklaştır (fadeOut)</button>
+        <button id="g2Getir" class="btn-green">Geri Getir (fadeIn)</button>
+        <button id="g2Perde" class="btn-purple">Perde Aç/Kapat (slideToggle)</button>
+      </div>
+    </div>
+
+    <!-- GÖREV 3 -->
+    <div class="card">
+      <span class="badge warning">Görev 3 • Orta</span>
+      <h2>Yaş / Not Durumu Kontrolü</h2>
+      <p>
+        Kullanıcı bir sınav notu (0-100) yazıp <strong>"Kontrol Et"</strong> butonuna bassın.
+        Not <code>50</code> ve üzeriyse yeşil renkte <em>"Geçti!"</em>, altındaysa kırmızı renkte <em>"Kaldı!"</em> yazsın.
+      </p>
+      <div class="btn-group" style="align-items: center;">
+        <input type="number" id="g3Not" min="0" max="100" placeholder="Not girin (0-100)" style="max-width: 220px;">
+        <button id="g3Kontrol" class="btn-blue">Kontrol Et</button>
+      </div>
+      <div class="demo-box">
+        <strong id="g3Sonuc">Sonuç burada görünecek.</strong>
+      </div>
+      <p class="muted" style="margin-top: 10px;">
+        <strong>İpucu:</strong> <code>Number($("#g3Not").val())</code> ile sayıyı alıp <code>if/else</code> kullanın.
+      </p>
+    </div>
+
+    <!-- GÖREV 4 -->
+    <div class="card">
+      <span class="badge purple">Görev 4 • Bonus</span>
+      <h2>Mini Beğeni Butonu</h2>
+      <p>
+        <strong>"Beğen"</strong> butonuna her tıklandığında sayaç 1 artsın.
+        5 tıklamaya ulaşınca mesaj <em>"Çok beğenildi!"</em> olarak değişsin.
+      </p>
+      <div class="btn-group" style="align-items: center;">
+        <button id="g4Begen" class="btn-green">Beğen</button>
+        <span style="font-size: 1.1rem; font-weight: 700;">Toplam beğeni: <span id="g4Sayi">0</span></span>
+      </div>
+      <p id="g4Mesaj" class="muted" style="margin-top: 10px;">Henüz yeterli beğeni yok.</p>
+    </div>
+
+    <div class="note">
+      <strong>Kontrol Listesi:</strong> Bir şey çalışmazsa klavyeden <code>F12</code> → <strong>Console</strong>
+      sekmesini açıp kırmızı hata mesajına bakın!
+    </div>
+
+    <div class="lesson-footer">
+      <a href="../index.html">← Ana Menü</a>
+      <a href="../06_mini_proje_todo.html">Mini Projeye Bak</a>
+    </div>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>
+    $(function () {
+      // YAPILACAK — GÖREV 1:
+      // #g1Buyut tıklanınca #g1Baslik büyüsün ve kırmızı olsun.
+      // #g1Sifirla tıklanınca eski haline dönsün.
+
+
+      // YAPILACAK — GÖREV 2:
+      // #g2Sol -> fadeOut(500)
+      // #g2Getir -> fadeIn(500)
+      // #g2Perde -> slideToggle(500)
+
+
+      // YAPILACAK — GÖREV 3:
+      // #g3Kontrol tıklanınca #g3Not değerini oku, 50 ve üstü ise "Geçti!" (yeşil), değilse "Kaldı!" (kırmızı) yaz.
+
+
+      // YAPILACAK — GÖREV 4 (Bonus):
+      // var begeni = 0;
+      // #g4Begen tıklanınca begeni artır, #g4Sayi içine yaz. 5 veya üstü ise #g4Mesaj değişsin.
+
+    });
+  </script>
+</body>
+</html>
