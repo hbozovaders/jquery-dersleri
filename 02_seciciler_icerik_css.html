@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02 - Seçiciler, İçerik ve CSS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">jQuery Dersleri</a>
+    <nav class="nav-links">
+      <a href="index.html">Ana Menü</a>
+      <a href="01_js_vs_jquery.html">01</a>
+      <a class="active" href="02_seciciler_icerik_css.html">02</a>
+      <a href="03_olaylar.html">03</a>
+      <a href="04_efektler.html">04</a>
+      <a href="05_dom_ve_siniflar.html">05</a>
+      <a href="06_mini_proje_todo.html">Mini Proje</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="page-header">
+      <span class="badge">Ders 02</span>
+      <h1>Seçiciler, İçerik ve CSS Değiştirme</h1>
+      <p class="subtitle">
+        CSS'te bildiğimiz seçicilerin aynısını jQuery içinde kullanırız: <code>#id</code>, <code>.sinif</code>, <code>etiket</code>.
+      </p>
+    </section>
+
+    <div class="card">
+      <h2>1) Seçiciler</h2>
+      <div class="demo-box" id="seciciAlani">
+        <p id="ozelParagraf">Bu paragrafın <strong>id="ozelParagraf"</strong> özelliği var.</p>
+        <p class="onemli">Bu paragrafın <strong>class="onemli"</strong> sınıfı var (1).</p>
+        <p class="onemli">Bu paragrafın <strong>class="onemli"</strong> sınıfı var (2).</p>
+        <p>Bu normal bir <code>&lt;p&gt;</code> etiketidir.</p>
+      </div>
+      <div class="btn-group">
+        <button id="secId">#ozelParagraf Seç</button>
+        <button id="secClass" class="btn-purple">.onemli Seç</button>
+        <button id="secTag" class="btn-green">Tüm &lt;p&gt; Seç</button>
+        <button id="secFirst" class="btn-warning">İlk &lt;p&gt; Seç</button>
+        <button id="secTemizle" class="btn-outline">Temizle</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2) <code>text()</code> ve <code>html()</code> Farkı</h2>
+      <p class="muted">
+        <code>text()</code> HTML etiketlerini düz yazı olarak gösterir. <code>html()</code> ise etiketleri yorumlar.
+      </p>
+      <div class="demo-box">
+        <p id="metinHedef">Buradaki içerik değişecek.</p>
+      </div>
+      <div class="btn-group">
+        <button id="btnText">.text() Kullan</button>
+        <button id="btnHtml" class="btn-purple">.html() Kullan</button>
+        <button id="btnCssCoklu" class="btn-green">Çoklu .css() Uygula</button>
+        <button id="btnMetinSifirla" class="btn-outline">Sıfırla</button>
+      </div>
+      <pre><code>$("#metinHedef").text("&lt;b&gt;Merhaba&lt;/b&gt; jQuery!"); // Etiket yazı olarak görünür
+$("#metinHedef").html("&lt;b&gt;Merhaba&lt;/b&gt; jQuery!"); // Kalın yazı olarak görünür
+$("#metinHedef").css({ color: "#dc2626", fontSize: "24px" }); // Çoklu stil</code></pre>
+    </div>
+
+    <div class="card">
+      <h2>3) <code>val()</code> ile Form Değerini Okuma</h2>
+      <p class="muted">Paragraf için <code>text()</code>, <code>&lt;input&gt;</code> için ise <code>val()</code> kullanılır!</p>
+      <div class="btn-group" style="align-items: center;">
+        <input type="text" id="adInput" placeholder="Adını yaz (örn: Zeynep)">
+        <button id="btnSelamla" class="btn-blue">Selamla</button>
+      </div>
+      <div class="demo-box">
+        <strong id="selamCikti">Henüz isim girilmedi.</strong>
+      </div>
+    </div>
+
+    <div class="lesson-footer">
+      <a href="01_js_vs_jquery.html">← Önceki: 01 Saf JS ve jQuery</a>
+      <a href="03_olaylar.html">Sonraki: 03 Olaylar →</a>
+    </div>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>
+    $(function () {
+      // 1) Seçiciler
+      $("#secId").on("click", function () {
+        $("#seciciAlani p").removeClass("highlight");
+        $("#ozelParagraf").addClass("highlight");
+      });
+
+      $("#secClass").on("click", function () {
+        $("#seciciAlani p").removeClass("highlight");
+        $(".onemli").addClass("highlight");
+      });
+
+      $("#secTag").on("click", function () {
+        $("#seciciAlani p").addClass("highlight");
+      });
+
+      $("#secFirst").on("click", function () {
+        $("#seciciAlani p").removeClass("highlight");
+        $("#seciciAlani p:first").addClass("highlight");
+      });
+
+      $("#secTemizle").on("click", function () {
+        $("#seciciAlani p").removeClass("highlight");
+      });
+
+      // 2) text() vs html() vs css()
+      $("#btnText").on("click", function () {
+        $("#metinHedef").text("<strong>Kalın</strong> yazı etiketi metin olarak görünür.");
+      });
+
+      $("#btnHtml").on("click", function () {
+        $("#metinHedef").html("<strong>Kalın</strong> ve <span style='color:#2563eb'>renkli</span> HTML!");
+      });
+
+      $("#btnCssCoklu").on("click", function () {
+        $("#metinHedef").css({
+          color: "#dc2626",
+          fontSize: "24px",
+          fontWeight: "bold",
+          letterSpacing: "1px"
+        });
+      });
+
+      $("#btnMetinSifirla").on("click", function () {
+        $("#metinHedef")
+          .text("Buradaki içerik değişecek.")
+          .removeAttr("style");
+      });
+
+      // 3) val() ile input okuma
+      $("#btnSelamla").on("click", function () {
+        var ad = $("#adInput").val().trim();
+        if (ad === "") {
+          $("#selamCikti").text("Lütfen önce bir isim yaz!");
+        } else {
+          $("#selamCikti").text("Merhaba " + ad + ", jQuery dersine hoş geldin!");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
