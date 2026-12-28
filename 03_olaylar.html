@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03 - Olaylar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">jQuery Dersleri</a>
+    <nav class="nav-links">
+      <a href="index.html">Ana Menü</a>
+      <a href="01_js_vs_jquery.html">01</a>
+      <a href="02_seciciler_icerik_css.html">02</a>
+      <a class="active" href="03_olaylar.html">03</a>
+      <a href="04_efektler.html">04</a>
+      <a href="05_dom_ve_siniflar.html">05</a>
+      <a href="06_mini_proje_todo.html">Mini Proje</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="page-header">
+      <span class="badge">Ders 03</span>
+      <h1>Olaylar</h1>
+      <p class="subtitle">
+        Kullanıcı tıkladığında, üzerine geldiğinde veya yazı yazdığında sayfanın tepki vermesini sağlarız.
+      </p>
+    </section>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>1) <code>click</code> ve <code>dblclick</code></h3>
+        <p class="muted">Tek tık sayacı artırır, çift tık sıfırlar.</p>
+        <div class="demo-box" style="text-align: center;">
+          <div style="font-size: 2.2rem; font-weight: 800;" id="sayac">0</div>
+          <div class="muted" id="tikBilgi">Butona tıkla!</div>
+        </div>
+        <div class="btn-group">
+          <button id="tikBtn">Tek Tık (+1) / Çift Tık (0)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>2) <code>mouseenter</code> & <code>mouseleave</code></h3>
+        <p class="muted">Fareyi kutunun üzerine getir ve çek.</p>
+        <div id="hoverKutu" class="renk-kutu" style="transition: all 0.2s;">
+          Fareyi buraya getir!
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>3) <code>keyup</code> — Canlı Karakter Sayacı</h3>
+        <p class="muted">Her tuş bırakıldığında kalan karakter hesaplanır (maks. 50).</p>
+        <textarea id="mesajAlani" rows="3" maxlength="50" placeholder="Buraya bir mesaj yaz..."></textarea>
+        <p id="karakterBilgi" style="margin: 10px 0 0; font-weight: 600;">
+          0 / 50 karakter (Kalan: 50)
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>4) <code>change</code> — Açılır Liste</h3>
+        <p class="muted">Bir sınıf seçildiğinde alttaki bilgi güncellenir.</p>
+        <select id="sinifSecim">
+          <option value="">— Bir sınıf seç —</option>
+          <option value="11-A Bilişim">11-A Bilişim</option>
+          <option value="11-B Bilişim">11-B Bilişim</option>
+          <option value="12-A Bilişim">12-A Bilişim</option>
+        </select>
+        <div class="demo-box">
+          <span id="sinifCikti">Henüz sınıf seçilmedi.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson-footer">
+      <a href="02_seciciler_icerik_css.html">← Önceki: 02 Seçiciler ve CSS</a>
+      <a href="04_efektler.html">Sonraki: 04 Efektler →</a>
+    </div>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>
+    $(function () {
+      // 1) click & dblclick
+      var sayi = 0;
+
+      $("#tikBtn").on("click", function () {
+        sayi++;
+        $("#sayac").text(sayi);
+        $("#tikBilgi").text("Tek tık algılandı!");
+      });
+
+      $("#tikBtn").on("dblclick", function () {
+        sayi = 0;
+        $("#sayac").text(sayi);
+        $("#tikBilgi").text("Çift tık algılandı — sayaç sıfırlandı!");
+      });
+
+      // 2) mouseenter & mouseleave
+      $("#hoverKutu")
+        .on("mouseenter", function () {
+          $(this)
+            .css("background-color", "#16a34a")
+            .text("Fare kutunun ÜZERİNDE!");
+        })
+        .on("mouseleave", function () {
+          $(this)
+            .css("background-color", "#2563eb")
+            .text("Fareyi buraya getir!");
+        });
+
+      // 3) keyup (canlı karakter sayacı)
+      $("#mesajAlani").on("keyup", function () {
+        var uzunluk = $(this).val().length;
+        var kalan = 50 - uzunluk;
+        $("#karakterBilgi").text(uzunluk + " / 50 karakter (Kalan: " + kalan + ")");
+
+        if (kalan <= 10) {
+          $("#karakterBilgi").css("color", "#dc2626");
+        } else {
+          $("#karakterBilgi").css("color", "");
+        }
+      });
+
+      // 4) change (select listesi değiştiğinde)
+      $("#sinifSecim").on("change", function () {
+        var secilen = $(this).val();
+        if (secilen === "") {
+          $("#sinifCikti").text("Henüz sınıf seçilmedi.");
+        } else {
+          $("#sinifCikti").html("Seçilen sınıf: <strong>" + secilen + "</strong>");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
