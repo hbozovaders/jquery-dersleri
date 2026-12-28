@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Öğretmen Cevap Anahtarı — 4 Görev</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">jQuery Dersleri</a>
+    <nav class="nav-links">
+      <a href="../index.html">Ana Menü</a>
+      <a href="gorevler.html">Öğrenci Görevleri</a>
+      <a class="active" href="cozumler.html">Cevap Anahtarı</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="page-header">
+      <span class="badge success">Öğretmen Cevap Anahtarı</span>
+      <h1>4 Uygulama Görevinin Çözümleri</h1>
+      <p class="subtitle">
+        Aşağıdaki tüm görevler çalışır durumdadır; sınıf sonunda kontrol veya birlikte çözüm için açabilirsiniz.
+      </p>
+    </section>
+
+    <!-- GÖREV 1 -->
+    <div class="card">
+      <span class="badge success">Görev 1 • Çözüm</span>
+      <h2>Yazı Boyutu ve Renk Değiştir</h2>
+      <div class="demo-box">
+        <p id="g1Baslik" style="margin: 0; font-size: 20px;">Bilişim Teknolojileri — Web Uygulama</p>
+      </div>
+      <div class="btn-group">
+        <button id="g1Buyut">Büyüt ve Kırmızı Yap</button>
+        <button id="g1Sifirla" class="btn-outline">Sıfırla</button>
+      </div>
+      <pre><code>$("#g1Buyut").on("click", function () {
+  $("#g1Baslik").css({ fontSize: "36px", color: "#dc2626", fontWeight: "bold" });
+});
+$("#g1Sifirla").on("click", function () {
+  $("#g1Baslik").css({ fontSize: "20px", color: "", fontWeight: "" });
+});</code></pre>
+    </div>
+
+    <!-- GÖREV 2 -->
+    <div class="card">
+      <span class="badge warning">Görev 2 • Çözüm</span>
+      <h2>Efektli Duyuru Kutusu</h2>
+      <div id="g2Kutu" class="renk-kutu">Yarın quiz yok, bol bol jQuery pratik yapıyoruz!</div>
+      <div class="btn-group">
+        <button id="g2Sol" class="btn-red">Soluklaştır (fadeOut)</button>
+        <button id="g2Getir" class="btn-green">Geri Getir (fadeIn)</button>
+        <button id="g2Perde" class="btn-purple">Perde Aç/Kapat (slideToggle)</button>
+      </div>
+      <pre><code>$("#g2Sol").on("click", function () { $("#g2Kutu").fadeOut(500); });
+$("#g2Getir").on("click", function () { $("#g2Kutu").fadeIn(500); });
+$("#g2Perde").on("click", function () { $("#g2Kutu").slideToggle(500); });</code></pre>
+    </div>
+
+    <!-- GÖREV 3 -->
+    <div class="card">
+      <span class="badge warning">Görev 3 • Çözüm</span>
+      <h2>Yaş / Not Durumu Kontrolü</h2>
+      <div class="btn-group" style="align-items: center;">
+        <input type="number" id="g3Not" min="0" max="100" placeholder="Not girin (0-100)" style="max-width: 220px;">
+        <button id="g3Kontrol" class="btn-blue">Kontrol Et</button>
+      </div>
+      <div class="demo-box">
+        <strong id="g3Sonuc">Sonuç burada görünecek.</strong>
+      </div>
+      <pre><code>$("#g3Kontrol").on("click", function () {
+  var ham = $("#g3Not").val().trim();
+  if (ham === "") {
+    $("#g3Sonuc").text("Lütfen bir not girin!").css("color", "#d97706");
+    return;
+  }
+  var notDegeri = Number(ham);
+  if (notDegeri &lt; 0 || notDegeri &gt; 100) {
+    $("#g3Sonuc").text("Not 0 ile 100 arasında olmalıdır.").css("color", "#d97706");
+  } else if (notDegeri &gt;= 50) {
+    $("#g3Sonuc").text("Geçti! (" + notDegeri + ")").css("color", "#16a34a");
+  } else {
+    $("#g3Sonuc").text("Kaldı! (" + notDegeri + ")").css("color", "#dc2626");
+  }
+});</code></pre>
+    </div>
+
+    <!-- GÖREV 4 -->
+    <div class="card">
+      <span class="badge purple">Görev 4 • Çözüm</span>
+      <h2>Mini Beğeni Butonu</h2>
+      <div class="btn-group" style="align-items: center;">
+        <button id="g4Begen" class="btn-green">Beğen</button>
+        <span style="font-size: 1.1rem; font-weight: 700;">Toplam beğeni: <span id="g4Sayi">0</span></span>
+      </div>
+      <p id="g4Mesaj" class="muted" style="margin-top: 10px;">Henüz yeterli beğeni yok.</p>
+      <pre><code>var begeni = 0;
+$("#g4Begen").on("click", function () {
+  begeni++;
+  $("#g4Sayi").text(begeni);
+  if (begeni &gt;= 5) {
+    $("#g4Mesaj").text("Çok beğenildi!").css({ color: "#16a34a", fontWeight: "bold" });
+  }
+});</code></pre>
+    </div>
+
+    <div class="lesson-footer">
+      <a href="gorevler.html">← Öğrenci Görevleri</a>
+      <a href="../index.html">Ana Menü →</a>
+    </div>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>
+    $(function () {
+      // GÖREV 1
+      $("#g1Buyut").on("click", function () {
+        $("#g1Baslik").css({
+          fontSize: "36px",
+          color: "#dc2626",
+          fontWeight: "bold"
+        });
+      });
+      $("#g1Sifirla").on("click", function () {
+        $("#g1Baslik").css({
+          fontSize: "20px",
+          color: "",
+          fontWeight: ""
+        });
+      });
+
+      // GÖREV 2
+      $("#g2Sol").on("click", function () { $("#g2Kutu").fadeOut(500); });
+      $("#g2Getir").on("click", function () { $("#g2Kutu").fadeIn(500); });
+      $("#g2Perde").on("click", function () { $("#g2Kutu").slideToggle(500); });
+
+      // GÖREV 3
+      $("#g3Kontrol").on("click", function () {
+        var ham = $("#g3Not").val().trim();
+        if (ham === "") {
+          $("#g3Sonuc").text("Lütfen bir not girin!").css("color", "#d97706");
+          return;
+        }
+        var notDegeri = Number(ham);
+        if (notDegeri < 0 || notDegeri > 100) {
+          $("#g3Sonuc").text("Not 0 ile 100 arasında olmalıdır.").css("color", "#d97706");
+        } else if (notDegeri >= 50) {
+          $("#g3Sonuc").text("Geçti! (" + notDegeri + ")").css("color", "#16a34a");
+        } else {
+          $("#g3Sonuc").text("Kaldı! (" + notDegeri + ")").css("color", "#dc2626");
+        }
+      });
+
+      // GÖREV 4
+      var begeni = 0;
+      $("#g4Begen").on("click", function () {
+        begeni++;
+        $("#g4Sayi").text(begeni);
+        if (begeni >= 5) {
+          $("#g4Mesaj")
+            .text("Çok beğenildi!")
+            .css({ color: "#16a34a", fontWeight: "bold" });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
