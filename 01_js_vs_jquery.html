@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01 - Saf JavaScript ve jQuery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">jQuery Dersleri</a>
+    <nav class="nav-links">
+      <a href="index.html">Ana Menü</a>
+      <a class="active" href="01_js_vs_jquery.html">01</a>
+      <a href="02_seciciler_icerik_css.html">02</a>
+      <a href="03_olaylar.html">03</a>
+      <a href="04_efektler.html">04</a>
+      <a href="05_dom_ve_siniflar.html">05</a>
+      <a href="06_mini_proje_todo.html">Mini Proje</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="page-header">
+      <span class="badge">Ders 01</span>
+      <h1>Saf JavaScript'ten jQuery'ye Geçiş</h1>
+      <p class="subtitle">
+        Önceki <code>aaa.html</code> örneğimizi jQuery ile nasıl daha kısa ve düzenli yazarız?
+      </p>
+    </section>
+
+    <div class="card">
+      <h2>Temel Kural: <code>$(seçici).işlem();</code></h2>
+      <p>
+        <strong>$</strong> işareti jQuery'yi çağırır. Parantez içinde CSS'teki gibi bir eleman seçeriz
+        (<code>#id</code>, <code>.sinif</code>, <code>body</code>, <code>p</code>), ardından nokta koyup yapacağımız işlemi yazarız.
+      </p>
+      <div class="note">
+        <strong>Altın Kural:</strong> jQuery kütüphanesinin <code>&lt;script&gt;</code> etiketi,
+        kendi yazdığımız <code>&lt;script&gt;</code> etiketinden <strong>mutlaka önce</strong> gelmelidir.
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>1) Eski Yöntem (Saf JS — <code>aaa.html</code>)</h3>
+        <p class="muted">HTML içine <code>onclick</code> yazılır, her renk için ayrı fonksiyon tanımlanır.</p>
+        <div class="btn-group">
+          <button class="btn-red" onclick="eskiKirmizi()">Kırmızı</button>
+          <button class="btn-black" onclick="eskiSiyah()">Siyah</button>
+          <button class="btn-blue" onclick="eskiMavi()">Mavi</button>
+          <button class="btn-outline" onclick="eskiSifirla()">Sıfırla</button>
+        </div>
+        <pre><code>&lt;button onclick="eskiKirmizi()"&gt;Kırmızı&lt;/button&gt;
+
+&lt;script&gt;
+  function eskiKirmizi() {
+    document.body.style.backgroundColor = "red";
+  }
+&lt;/script&gt;</code></pre>
+      </div>
+
+      <div class="card">
+        <h3>2) jQuery Yöntemi</h3>
+        <p class="muted">HTML temiz kalır, tüm olaylar <code>$(function () { ... })</code> içinde toplanır.</p>
+        <div class="btn-group">
+          <button id="btnKirmizi" class="btn-red">Kırmızı</button>
+          <button id="btnSiyah" class="btn-black">Siyah</button>
+          <button id="btnMavi" class="btn-blue">Mavi</button>
+          <button id="btnSifirla" class="btn-outline">Sıfırla</button>
+        </div>
+        <pre><code>$("#btnKirmizi").on("click", function () {
+  $("body").css("background-color", "#fee2e2");
+});</code></pre>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>3) Bonus: <code>data-renk</code> ile Tek Olayda Tüm Renkler</h3>
+      <p class="muted">
+        Her buton için ayrı ayrı kod yazmak yerine, ortak sınıf (<code>.renk-btn</code>) ve
+        <code>data-renk</code> özelliği kullanarak 3 satırda çözelim:
+      </p>
+      <div class="btn-group">
+        <button class="renk-btn btn-green" data-renk="#dcfce7">Yeşil Tema</button>
+        <button class="renk-btn btn-purple" data-renk="#ede9fe">Mor Tema</button>
+        <button class="renk-btn btn-warning" data-renk="#fef3c7">Sarı Tema</button>
+        <button class="renk-btn btn-outline" data-renk="">Varsayılan</button>
+      </div>
+      <p id="secilenRenkBilgi" class="muted" style="margin-top: 12px;">Aktif tema: Varsayılan</p>
+      <pre><code>$(".renk-btn").on("click", function () {
+  var renk = $(this).data("renk");
+  $("body").css("background-color", renk);
+});</code></pre>
+    </div>
+
+    <div class="lesson-footer">
+      <a href="index.html">← Ana Menü</a>
+      <a href="02_seciciler_icerik_css.html">Sonraki: 02 Seçiciler ve CSS →</a>
+    </div>
+  </main>
+
+  <!-- 1. ÖNCE jQuery CDN yüklenir -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <!-- 2. SONRA kendi JavaScript / jQuery kodumuz -->
+  <script>
+    // Saf JS fonksiyonları (karşılaştırma için)
+    function eskiKirmizi() {
+      document.body.style.backgroundColor = "#fee2e2";
+    }
+    function eskiSiyah() {
+      document.body.style.backgroundColor = "#1e293b";
+    }
+    function eskiMavi() {
+      document.body.style.backgroundColor = "#dbeafe";
+    }
+    function eskiSifirla() {
+      document.body.style.backgroundColor = "";
+    }
+
+    // Sayfa tamamen yüklendiğinde çalışır:
+    // $(document).ready(function () { ... }) ifadesinin kısa halidir.
+    $(function () {
+      // Yöntem 2: Tek tek ID ile yakalama
+      $("#btnKirmizi").on("click", function () {
+        $("body").css("background-color", "#fee2e2");
+        $("#secilenRenkBilgi").text("Aktif tema: Kırmızı (jQuery #id ile)");
+      });
+
+      $("#btnSiyah").on("click", function () {
+        $("body").css("background-color", "#1e293b");
+        $("#secilenRenkBilgi").text("Aktif tema: Koyu (jQuery #id ile)");
+      });
+
+      $("#btnMavi").on("click", function () {
+        $("body").css("background-color", "#dbeafe");
+        $("#secilenRenkBilgi").text("Aktif tema: Mavi (jQuery #id ile)");
+      });
+
+      $("#btnSifirla").on("click", function () {
+        $("body").css("background-color", "");
+        $("#secilenRenkBilgi").text("Aktif tema: Varsayılan");
+      });
+
+      // Yöntem 3 (Bonus): $(this) tıklanan butonu temsil eder
+      $(".renk-btn").on("click", function () {
+        var renk = $(this).data("renk");
+        var etiket = $(this).text();
+        $("body").css("background-color", renk);
+        $("#secilenRenkBilgi").text("Aktif tema: " + etiket + " (tek kod bloğu ile!)");
+      });
+    });
+  </script>
+</body>
+</html>
